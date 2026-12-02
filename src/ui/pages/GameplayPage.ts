@@ -8,6 +8,7 @@ import { GameLauncher } from '../../scenes/GameLauncher';
 import { openPauseModal } from './PauseModal';
 import { Modal } from '../components';
 import { Diagnostics } from '../../core/diagnostics';
+import { AdManager } from '../../core/AdManager';
 
 export function renderGameplayPage(mode: GameMode, difficulty?: any): string {
   const data = Storage.getData();
@@ -16,7 +17,7 @@ export function renderGameplayPage(mode: GameMode, difficulty?: any): string {
 
   const showUndo = mode === 'merge' || mode === 'colorsort' || mode === 'mahjong';
   const showShuffle = mode === 'mahjong';
-  const showHint = mode === 'colorsort' || mode === 'mahjong' || mode === 'wordsearch';
+  const showHint = mode === 'colorsort' || mode === 'mahjong' || mode === 'wordsearch' || mode === 'slide' || mode === 'blockfit';
 
   let modeLabel = '';
   if (mode === 'merge') modeLabel = difficulty === 'timed' ? I18n.t('timedMode') : I18n.t('classicMode');
@@ -66,6 +67,11 @@ export function renderGameplayPage(mode: GameMode, difficulty?: any): string {
           <button class="action-btn" id="game-undo-btn" title="${I18n.t('undo')}">
             ${Icons.undo}
             <span>${I18n.t('undo')}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; margin-left: 4px;">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
           </button>
         ` : ''}
 
@@ -73,6 +79,11 @@ export function renderGameplayPage(mode: GameMode, difficulty?: any): string {
           <button class="action-btn" id="game-shuffle-btn" title="${I18n.t('shuffle')}">
             ${Icons.shuffle}
             <span>${I18n.t('shuffle')}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; margin-left: 4px;">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
           </button>
         ` : ''}
 
@@ -85,6 +96,11 @@ export function renderGameplayPage(mode: GameMode, difficulty?: any): string {
           <button class="action-btn" id="game-hint-btn" title="${I18n.t('hint')}">
             ${Icons.hint}
             <span>${I18n.t('hint')}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; margin-left: 4px;">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
           </button>
         ` : ''}
       </div>
@@ -214,11 +230,29 @@ export function bindGameplayPageEvents(container: HTMLElement, mode: GameMode, d
   });
 
   container.querySelector('#game-undo-btn')?.addEventListener('click', () => {
-    GameLauncher.undo();
+    AdManager.showRewardedAd({
+      type: 'undo',
+      onReward: () => {
+        GameLauncher.undo();
+      },
+      onError: () => {
+        // If ad fails, still allow undo (fallback)
+        GameLauncher.undo();
+      }
+    });
   });
 
   container.querySelector('#game-shuffle-btn')?.addEventListener('click', () => {
-    GameLauncher.shuffle();
+    AdManager.showRewardedAd({
+      type: 'shuffle',
+      onReward: () => {
+        GameLauncher.shuffle();
+      },
+      onError: () => {
+        // If ad fails, still allow shuffle (fallback)
+        GameLauncher.shuffle();
+      }
+    });
   });
 
   container.querySelector('#game-restart-btn')?.addEventListener('click', () => {
@@ -226,7 +260,16 @@ export function bindGameplayPageEvents(container: HTMLElement, mode: GameMode, d
   });
 
   container.querySelector('#game-hint-btn')?.addEventListener('click', () => {
-    GameLauncher.hint();
+    AdManager.showRewardedAd({
+      type: 'hint',
+      onReward: () => {
+        GameLauncher.hint();
+      },
+      onError: () => {
+        // If ad fails, still allow hint (fallback)
+        GameLauncher.hint();
+      }
+    });
   });
 
   // Launch Phaser Scene
@@ -594,6 +637,16 @@ function showGameOverModal(mode: GameMode, state: any): void {
       ${Icons.home}
       <span>${I18n.t('home')}</span>
     </button>
+    ${mode === 'merge' ? `
+      <button class="btn btn-accent" id="modal-over-continue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <span>${I18n.t('watchAdContinue')}</span>
+      </button>
+    ` : ''}
     <button class="btn btn-primary" id="modal-over-retry">
       ${Icons.restart}
       <span>${I18n.t('restart')}</span>
@@ -614,5 +667,22 @@ function showGameOverModal(mode: GameMode, state: any): void {
     SoundManager.play('click');
     Modal.close();
     GameLauncher.restart();
+  });
+
+  modalEl.querySelector('#modal-over-continue')?.addEventListener('click', () => {
+    SoundManager.play('click');
+    const continueBtn = modalEl.querySelector('#modal-over-continue') as HTMLButtonElement;
+    continueBtn.disabled = true;
+
+    AdManager.showRewardedAd({
+      type: 'continue',
+      onReward: () => {
+        Modal.close();
+        GameLauncher.continuePlaying();
+      },
+      onError: () => {
+        continueBtn.disabled = false;
+      }
+    });
   });
 }

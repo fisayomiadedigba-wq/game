@@ -82,6 +82,7 @@
   touch-action: none !important;
   user-select: none;
   -webkit-user-select: none;
+  padding-bottom: 98px; /* Space for bottom banner */
 }
 
 @media (min-width: 768px) and (min-height: 700px) {
@@ -105,6 +106,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 0;
+  padding-bottom: 98px; /* Space for bottom banner */
 }
 
 .action-btn {

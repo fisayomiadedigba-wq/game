@@ -465,3 +465,58 @@ body.reduced-motion * {
 [data-theme='dark'] .app-footer a {
   color: var(--accent-color);
 }
+
+/* Fixed Bottom Banner Ad */
+.ad-banner-bottom {
+  position: fixed;
+  bottom: 60px; /* Above bottom nav */
+  left: 0;
+  right: 0;
+  z-index: 44; /* Below bottom nav (z-index 45) */
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ad-placeholder {
+  width: 100%;
+  max-width: 728px;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%);
+  border: 2px dashed var(--card-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Bottom Navigation Bar for Mobile */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 45;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--glass-bg);
+  border-top: 1px solid var(--card-border);
+  padding: 8px 12px calc(var(--safe-bottom) + 8px) 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+/* Adjust app content padding for mobile when ad is present */
+@media (max-width: 639px) {
+  .app-content {
+    padding-bottom: 170px; /* Banner + nav + safe area */
+  }
+}
