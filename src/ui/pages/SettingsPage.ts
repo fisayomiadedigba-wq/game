@@ -3,6 +3,7 @@ import { Storage } from '../../core/storage';
 import { SoundManager } from '../../audio/SoundManager';
 import { Modal, Toast } from '../components';
 import { Router } from '../router';
+import { Icons } from '../icons';
 
 export function renderSettingsPage(): string {
   const data = Storage.getData();
@@ -46,10 +47,10 @@ export function renderSettingsPage(): string {
           </div>
           <div style="display: flex; gap: 6px;">
             <button class="btn btn-secondary ${s.theme === 'light' ? 'btn-primary' : ''}" id="btn-theme-light" style="padding: 6px 12px; font-size: 13px;">
-              ☀️ ${I18n.t('lightTheme')}
+              ${Icons.sun} ${I18n.t('lightTheme')}
             </button>
             <button class="btn btn-secondary ${s.theme === 'dark' ? 'btn-primary' : ''}" id="btn-theme-dark" style="padding: 6px 12px; font-size: 13px;">
-              🌙 ${I18n.t('darkTheme')}
+              ${Icons.moon} ${I18n.t('darkTheme')}
             </button>
           </div>
         </div>

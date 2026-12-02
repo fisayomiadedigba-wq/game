@@ -47,7 +47,7 @@ export function renderHomePage(): string {
         <!-- MODE 1: Merge Numbers -->
         <div class="game-card" data-mode="merge">
           <div class="game-card-icon" style="background: #FEEBC8; color: #DD6B20;">
-            🔢
+            ${Icons.mergeNumbers}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('mergeTitle')}</div>
@@ -67,7 +67,7 @@ export function renderHomePage(): string {
         <!-- MODE 2: Color Sort -->
         <div class="game-card" data-mode="colorsort">
           <div class="game-card-icon" style="background: #EBF8FF; color: #3182CE;">
-            🧪
+            ${Icons.colorSort}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('colorSortTitle')}</div>
@@ -87,7 +87,7 @@ export function renderHomePage(): string {
         <!-- MODE 3: Slide Puzzle -->
         <div class="game-card" data-mode="slide">
           <div class="game-card-icon" style="background: #FEFCBF; color: #D69E2E;">
-            🧩
+            ${Icons.slidePuzzle}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('slideTitle')}</div>
@@ -107,7 +107,7 @@ export function renderHomePage(): string {
         <!-- MODE 4: Block Fit -->
         <div class="game-card" data-mode="blockfit">
           <div class="game-card-icon" style="background: #E6FFFA; color: #319795;">
-            🧱
+            ${Icons.blockFit}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('blockFitTitle')}</div>
@@ -127,7 +127,7 @@ export function renderHomePage(): string {
         <!-- MODE 5: Mahjong Solitaire -->
         <div class="game-card" data-mode="mahjong">
           <div class="game-card-icon" style="background: #F3E8FF; color: #7C3AED;">
-            🀄
+            ${Icons.mahjong}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('mahjongTitle')}</div>
@@ -147,7 +147,7 @@ export function renderHomePage(): string {
         <!-- MODE 6: Word Search -->
         <div class="game-card" data-mode="wordsearch">
           <div class="game-card-icon" style="background: #DCFCE7; color: #15803D;">
-            🔍
+            ${Icons.wordSearch}
           </div>
           <div>
             <div class="game-card-title">${I18n.t('wordSearchTitle')}</div>
