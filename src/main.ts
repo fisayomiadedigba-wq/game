@@ -44,11 +44,11 @@ async function bootstrap() {
   };
   window.addEventListener('pointerdown', enableAudioOnce);
   window.addEventListener('keydown', enableAudioOnce);
-Initialize Ad Manager
+
+  // 6. Initialize Ad Manager
   AdManager.init();
 
-  // 7. 
-  // 6. Register Service Worker for PWA with automatic update activation
+  // 7. Register Service Worker for PWA with automatic update activation
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').then(
