@@ -281,10 +281,10 @@ export class AdManager {
     overlay.id = 'video-slider-overlay';
     overlay.style.cssText = `
       position: fixed;
-      bottom: -300px;
+      bottom: -200px;
       right: 16px;
-      width: 320px;
-      height: 180px;
+      width: 240px;
+      height: 135px;
       background: white;
       border-radius: 12px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
@@ -298,7 +298,7 @@ export class AdManager {
     iframe.src = this.VIDEO_SLIDER_VAST_URL;
 
     overlay.innerHTML = `
-      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 10;">×</button>
+      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); border: none; color: white; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 10;">×</button>
     `;
     
     overlay.appendChild(iframe);
@@ -313,7 +313,7 @@ export class AdManager {
     // Close handler
     const closeBtn = document.getElementById('video-slider-close');
     closeBtn?.addEventListener('click', () => {
-      overlay.style.bottom = '-300px';
+      overlay.style.bottom = '-200px';
       setTimeout(() => {
         overlay.remove();
         this.isAdShowing = false;
@@ -323,7 +323,7 @@ export class AdManager {
     // Auto-hide after 10 seconds
     setTimeout(() => {
       if (document.body.contains(overlay)) {
-        overlay.style.bottom = '-300px';
+        overlay.style.bottom = '-200px';
         setTimeout(() => {
           overlay.remove();
           this.isAdShowing = false;

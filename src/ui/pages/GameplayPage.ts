@@ -535,13 +535,6 @@ function showVictoryModal(mode: GameMode, state: any): void {
       <p class="result-desc">${desc}</p>
       ${detailsHtml}
     </div>
-
-    <!-- Ad Banner 300x100 -->
-    <div class="ad-banner-inline" style="margin: 16px 0; display: flex; justify-content: center;">
-      <div class="ad-placeholder-300x100" style="width: 300px; height: 100px; background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%); border: 2px dashed var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; font-weight: 600;">
-        Ad 300×100
-      </div>
-    </div>
   `;
 
   Diagnostics.log('show_victory_modal', { mode, level: state.level, moves: state.moves });
@@ -677,13 +670,6 @@ function showGameOverModal(mode: GameMode, state: any): void {
       <h3 class="result-title">${I18n.t('gameOver')}</h3>
       <p class="result-desc">${I18n.t('gameOverDesc')}</p>
       ${state.score !== undefined ? `<div style="font-size: 18px; font-weight: 800; color: var(--primary-color);">${I18n.t('score')}: ${state.score}</div>` : ''}
-    </div>
-
-    <!-- Ad Banner 300x100 -->
-    <div class="ad-banner-inline" style="margin: 16px 0; display: flex; justify-content: center;">
-      <div class="ad-placeholder-300x100" style="width: 300px; height: 100px; background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%); border: 2px dashed var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; font-weight: 600;">
-        Ad 300×100
-      </div>
     </div>
   `;
 
