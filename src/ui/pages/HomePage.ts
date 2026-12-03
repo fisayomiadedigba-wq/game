@@ -104,6 +104,13 @@ export function renderHomePage(): string {
           </div>
         </div>
 
+        <!-- Ad Banner 300x100 -->
+        <div class="ad-banner-inline" style="margin: 16px 0; display: flex; justify-content: center;">
+          <div id="hilltopads-banner-home" class="ad-placeholder-300x100" style="width: 300px; height: 100px; background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%); border: 2px dashed var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; font-weight: 600;">
+            Ad 300×100
+          </div>
+        </div>
+
         <!-- MODE 4: Block Fit -->
         <div class="game-card" data-mode="blockfit">
           <div class="game-card-icon" style="background: #E6FFFA; color: #319795;">

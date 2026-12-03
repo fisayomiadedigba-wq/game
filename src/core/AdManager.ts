@@ -19,10 +19,7 @@ export class AdManager {
   private static videoSliderShown = false;
   private static videoSliderTimer: number | null = null;
 
-  // HilltopAds URLs
-  private static readonly BANNER_SCRIPT_URL = '//massivesalad.com/bXXsV_s.dKGxl/0XYYW-cs/be/mb9vuvZtU-l/k/PTTVct2hO/DbcT0JO/DTUitdNgzZYj4DN/zNQe4WOyQH';
-  private static readonly VIDEO_SLIDER_SCRIPT_URL = '//massivesalad.com/bCX.V/sBdXGBlT0gYHW/cx/Ae/mz9/ugZFU/l_khPUTrca2WOXDGcx0HMnDLk/tGNFzyYY4ZNOzNQ/xhMmw-';
-  private static readonly PUSH_SCRIPT_URL = '//massivesalad.com/bFXrVJs.d-GIl/0TYMWncE/qeumn9MuqZ/UQldkfPaTBcD2DOzD/cmz/NYT/MBtgNqzdY-4pNSzfMK1CNywD';
+  // HilltopAds VAST URLs
   private static readonly VIDEO_SLIDER_VAST_URL = 'https://funny-tooth.com/dbmhFXznd.GiNSvHZoG/UI/teUmq9RuHZjU_l-kHPaTqcC2YOdDVca0FNSD/k/tcNSz-YF4RNCzDQF1BMcwY';
   private static readonly REWARDED_VAST_URL = 'https://funny-tooth.com/dwmfF.z/dOGKNUvGZbGWUz/aeZmD9_u/ZGUolskUPOTtc/2yOADZc/0BNGDdk-tJNZzXYB4/N/zcQr1eMJwX';
 
@@ -38,25 +35,27 @@ export class AdManager {
 
   /**
    * Load HilltopAds banner script for 300x100 banners
+   * The script will automatically inject ads into elements with specific IDs
    */
   private static loadBannerScript(): void {
     if (this.bannerScriptLoaded) return;
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.src = this.BANNER_SCRIPT_URL;
-    
-    script.onload = () => {
-      this.bannerScriptLoaded = true;
-      console.log('[AdManager] Banner script loaded');
-    };
-    
-    script.onerror = () => {
-      console.warn('[AdManager] Failed to load banner script');
-    };
+    // Execute the HilltopAds banner script
+    (function(jpat){
+      var d = document,
+          s = d.createElement('script'),
+          l = d.currentScript || d.scripts[d.scripts.length - 1];
+      (s as any).settings = jpat || {};
+      s.src = "\/\/massivesalad.com\/bXXsV_s.dKGxl\/0XYYW-cs\/be\/mb9vuvZtU-l\/k\/PTTVct2hO\/DbcT0JO\/DTUitdNgzZYj4DN\/zNQe4WOyQH";
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      if (l.parentNode) {
+        l.parentNode.insertBefore(s, l);
+      }
+    })({});
 
-    document.head.appendChild(script);
+    this.bannerScriptLoaded = true;
+    console.log('[AdManager] Banner script loaded');
   }
 
   /**
@@ -65,21 +64,22 @@ export class AdManager {
   private static loadVideoSliderScript(): void {
     if (this.videoSliderScriptLoaded) return;
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.src = this.VIDEO_SLIDER_SCRIPT_URL;
-    
-    script.onload = () => {
-      this.videoSliderScriptLoaded = true;
-      console.log('[AdManager] Video slider script loaded');
-    };
-    
-    script.onerror = () => {
-      console.warn('[AdManager] Failed to load video slider script');
-    };
+    // Execute the HilltopAds video slider script
+    (function(ydfuy){
+      var d = document,
+          s = d.createElement('script'),
+          l = d.currentScript || d.scripts[d.scripts.length - 1];
+      (s as any).settings = ydfuy || {};
+      s.src = "\/\/massivesalad.com\/bCX.V\/sBdXGBlT0gYHW\/cx\/Ae\/mz9\/ugZFU\/l_khPUTrca2WOXDGcx0HMnDLk\/tGNFzyYY4ZNOzNQ\/xhMmw-";
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      if (l.parentNode) {
+        l.parentNode.insertBefore(s, l);
+      }
+    })({});
 
-    document.head.appendChild(script);
+    this.videoSliderScriptLoaded = true;
+    console.log('[AdManager] Video slider script loaded');
   }
 
   /**
@@ -88,21 +88,22 @@ export class AdManager {
   private static loadPushScript(): void {
     if (this.pushScriptLoaded) return;
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.referrerPolicy = 'no-referrer-when-downgrade';
-    script.src = this.PUSH_SCRIPT_URL;
-    
-    script.onload = () => {
-      this.pushScriptLoaded = true;
-      console.log('[AdManager] Push script loaded');
-    };
-    
-    script.onerror = () => {
-      console.warn('[AdManager] Failed to load push script');
-    };
+    // Execute the HilltopAds in-page push script
+    (function(yjbf){
+      var d = document,
+          s = d.createElement('script'),
+          l = d.currentScript || d.scripts[d.scripts.length - 1];
+      (s as any).settings = yjbf || {};
+      s.src = "\/\/massivesalad.com\/bFXrVJs.d-GIl\/0TYMWncE\/qeumn9MuqZ\/UQldkfPaTBcD2DOzD\/cmz\/NYT\/MBtgNqzdY-4pNSzfMK1CNywD";
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      if (l.parentNode) {
+        l.parentNode.insertBefore(s, l);
+      }
+    })({});
 
-    document.head.appendChild(script);
+    this.pushScriptLoaded = true;
+    console.log('[AdManager] Push script loaded');
   }
 
   /**
@@ -220,21 +221,30 @@ export class AdManager {
 
   /**
    * Load VAST ad from URL
+   * For HilltopAds VAST, we use an iframe to load the ad URL directly
    */
   private static loadVASTAd(vastUrl: string, reward: AdReward): void {
-    // Create iframe for VAST ad
-    const iframe = document.createElement('iframe');
-    iframe.style.cssText = 'width: 100%; height: 100%; border: none;';
-    iframe.src = vastUrl;
-    
     const modalContent = document.querySelector('#ad-modal-overlay > div');
-    if (modalContent) {
-      // Replace placeholder with iframe
-      const placeholder = modalContent.querySelector('div[style*="background: #e0e0e0"]');
-      if (placeholder) {
-        placeholder.innerHTML = '';
-        placeholder.appendChild(iframe);
-      }
+    if (!modalContent) return;
+
+    // Remove the progress bar placeholder
+    const placeholder = modalContent.querySelector('div[style*="background: #e0e0e0"]');
+    if (placeholder) {
+      placeholder.innerHTML = '';
+      (placeholder as HTMLElement).style.height = '200px';
+      (placeholder as HTMLElement).style.background = 'black';
+      
+      // Create iframe for VAST ad
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'width: 100%; height: 100%; border: none;';
+      iframe.src = vastUrl;
+      placeholder.appendChild(iframe);
+    }
+
+    // Update status text
+    const statusText = document.getElementById('ad-status-text');
+    if (statusText) {
+      statusText.textContent = 'Playing ad...';
     }
 
     // Simulate ad completion after 5 seconds (real VAST would have callbacks)
@@ -281,10 +291,10 @@ export class AdManager {
     overlay.id = 'video-slider-overlay';
     overlay.style.cssText = `
       position: fixed;
-      bottom: -200px;
+      bottom: -150px;
       right: 16px;
-      width: 240px;
-      height: 135px;
+      width: 180px;
+      height: 100px;
       background: white;
       border-radius: 12px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
@@ -298,7 +308,7 @@ export class AdManager {
     iframe.src = this.VIDEO_SLIDER_VAST_URL;
 
     overlay.innerHTML = `
-      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); border: none; color: white; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 10;">×</button>
+      <button id="video-slider-close" style="position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.7); border: none; color: white; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; z-index: 10;">×</button>
     `;
     
     overlay.appendChild(iframe);
@@ -313,7 +323,7 @@ export class AdManager {
     // Close handler
     const closeBtn = document.getElementById('video-slider-close');
     closeBtn?.addEventListener('click', () => {
-      overlay.style.bottom = '-200px';
+      overlay.style.bottom = '-150px';
       setTimeout(() => {
         overlay.remove();
         this.isAdShowing = false;
@@ -323,7 +333,7 @@ export class AdManager {
     // Auto-hide after 10 seconds
     setTimeout(() => {
       if (document.body.contains(overlay)) {
-        overlay.style.bottom = '-200px';
+        overlay.style.bottom = '-150px';
         setTimeout(() => {
           overlay.remove();
           this.isAdShowing = false;
