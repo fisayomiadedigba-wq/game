@@ -1,6 +1,6 @@
 /**
- * AdManager - Handles rewarded video ad integration
- * Currently supports Monetag (can be extended for other networks)
+ * AdManager - Handles ad integration for HilltopAds
+ * Supports banner ads, video slider, in-page push, and rewarded video ads
  */
 
 export type AdRewardType = 'undo' | 'hint' | 'shuffle' | 'continue' | 'extraLife';
@@ -13,36 +13,96 @@ export interface AdReward {
 
 export class AdManager {
   private static isAdShowing = false;
-  private static adScriptLoaded = false;
-  private static monetagZoneId: string | null = null;
+  private static bannerScriptLoaded = false;
+  private static videoSliderScriptLoaded = false;
+  private static pushScriptLoaded = false;
   private static videoSliderShown = false;
   private static videoSliderTimer: number | null = null;
 
+  // HilltopAds URLs
+  private static readonly BANNER_SCRIPT_URL = '//massivesalad.com/bXXsV_s.dKGxl/0XYYW-cs/be/mb9vuvZtU-l/k/PTTVct2hO/DbcT0JO/DTUitdNgzZYj4DN/zNQe4WOyQH';
+  private static readonly VIDEO_SLIDER_SCRIPT_URL = '//massivesalad.com/bCX.V/sBdXGBlT0gYHW/cx/Ae/mz9/ugZFU/l_khPUTrca2WOXDGcx0HMnDLk/tGNFzyYY4ZNOzNQ/xhMmw-';
+  private static readonly PUSH_SCRIPT_URL = '//massivesalad.com/bFXrVJs.d-GIl/0TYMWncE/qeumn9MuqZ/UQldkfPaTBcD2DOzD/cmz/NYT/MBtgNqzdY-4pNSzfMK1CNywD';
+  private static readonly VIDEO_SLIDER_VAST_URL = 'https://funny-tooth.com/dbmhFXznd.GiNSvHZoG/UI/teUmq9RuHZjU_l-kHPaTqcC2YOdDVca0FNSD/k/tcNSz-YF4RNCzDQF1BMcwY';
+  private static readonly REWARDED_VAST_URL = 'https://funny-tooth.com/dwmfF.z/dOGKNUvGZbGWUz/aeZmD9_u/ZGUolskUPOTtc/2yOADZc/0BNGDdk-tJNZzXYB4/N/zcQr1eMJwX';
+
   /**
-   * Initialize the ad manager with your Monetag zone ID
+   * Initialize the ad manager
    * Call this once during app initialization
    */
-  public static init(zoneId: string): void {
-    this.monetagZoneId = zoneId;
-    this.loadAdScript();
+  public static init(): void {
+    this.loadBannerScript();
+    this.loadVideoSliderScript();
+    this.loadPushScript();
   }
 
   /**
-   * Load Monetag ad script (placeholder - replace with actual script when you have your zone ID)
+   * Load HilltopAds banner script for 300x100 banners
    */
-  private static loadAdScript(): void {
-    if (this.adScriptLoaded || !this.monetagZoneId) return;
+  private static loadBannerScript(): void {
+    if (this.bannerScriptLoaded) return;
 
-    // TODO: Replace with actual Monetag script when you have your zone ID
-    // Example:
-    // const script = document.createElement('script');
-    // script.src = `https://your-monetag-script-url?zone=${this.monetagZoneId}`;
-    // script.async = true;
-    // document.head.appendChild(script);
-    // script.onload = () => { this.adScriptLoaded = true; };
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer-when-downgrade';
+    script.src = this.BANNER_SCRIPT_URL;
+    
+    script.onload = () => {
+      this.bannerScriptLoaded = true;
+      console.log('[AdManager] Banner script loaded');
+    };
+    
+    script.onerror = () => {
+      console.warn('[AdManager] Failed to load banner script');
+    };
 
-    console.log('[AdManager] Ad script would be loaded here with zone ID:', this.monetagZoneId);
-    this.adScriptLoaded = true; // For testing purposes
+    document.head.appendChild(script);
+  }
+
+  /**
+   * Load HilltopAds video slider script
+   */
+  private static loadVideoSliderScript(): void {
+    if (this.videoSliderScriptLoaded) return;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer-when-downgrade';
+    script.src = this.VIDEO_SLIDER_SCRIPT_URL;
+    
+    script.onload = () => {
+      this.videoSliderScriptLoaded = true;
+      console.log('[AdManager] Video slider script loaded');
+    };
+    
+    script.onerror = () => {
+      console.warn('[AdManager] Failed to load video slider script');
+    };
+
+    document.head.appendChild(script);
+  }
+
+  /**
+   * Load HilltopAds in-page push script
+   */
+  private static loadPushScript(): void {
+    if (this.pushScriptLoaded) return;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer-when-downgrade';
+    script.src = this.PUSH_SCRIPT_URL;
+    
+    script.onload = () => {
+      this.pushScriptLoaded = true;
+      console.log('[AdManager] Push script loaded');
+    };
+    
+    script.onerror = () => {
+      console.warn('[AdManager] Failed to load push script');
+    };
+
+    document.head.appendChild(script);
   }
 
   /**
@@ -59,43 +119,8 @@ export class AdManager {
 
     // Show a modal to indicate ad is playing
     this.showAdModal(reward.type, () => {
-      // Ad completed callback
-      if (!this.adScriptLoaded) {
-        console.warn('[AdManager] Ad script not loaded, granting reward for testing');
-        reward.onReward();
-        this.isAdShowing = false;
-        return;
-      }
-
-      // TODO: Replace with actual Monetag rewarded ad call
-      // Example:
-      // window.monetag?.showRewardedAd({
-      //   zoneId: this.monetagZoneId,
-      //   onReward: () => {
-      //     reward.onReward();
-      //     this.isAdShowing = false;
-      //     this.closeAdModal();
-      //   },
-      //   onError: () => {
-      //     console.error('[AdManager] Ad failed to show');
-      //     reward.onError?.();
-      //     this.isAdShowing = false;
-      //     this.closeAdModal();
-      //   },
-      //   onClose: () => {
-      //     this.isAdShowing = false;
-      //     this.closeAdModal();
-      //   }
-      // });
-
-      // Simulated ad for testing
-      console.log('[AdManager] Showing rewarded ad for:', reward.type);
-      setTimeout(() => {
-        console.log('[AdManager] Ad completed, granting reward');
-        reward.onReward();
-        this.isAdShowing = false;
-        this.closeAdModal();
-      }, 3000);
+      // Load VAST ad for rewarded content
+      this.loadVASTAd(this.REWARDED_VAST_URL, reward);
     });
   }
 
@@ -190,7 +215,35 @@ export class AdManager {
    * Check if ads are ready to show
    */
   public static isReady(): boolean {
-    return this.adScriptLoaded;
+    return this.bannerScriptLoaded || this.videoSliderScriptLoaded || this.pushScriptLoaded;
+  }
+
+  /**
+   * Load VAST ad from URL
+   */
+  private static loadVASTAd(vastUrl: string, reward: AdReward): void {
+    // Create iframe for VAST ad
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = 'width: 100%; height: 100%; border: none;';
+    iframe.src = vastUrl;
+    
+    const modalContent = document.querySelector('#ad-modal-overlay > div');
+    if (modalContent) {
+      // Replace placeholder with iframe
+      const placeholder = modalContent.querySelector('div[style*="background: #e0e0e0"]');
+      if (placeholder) {
+        placeholder.innerHTML = '';
+        placeholder.appendChild(iframe);
+      }
+    }
+
+    // Simulate ad completion after 5 seconds (real VAST would have callbacks)
+    setTimeout(() => {
+      console.log('[AdManager] VAST ad completed, granting reward');
+      reward.onReward();
+      this.isAdShowing = false;
+      this.closeAdModal();
+    }, 5000);
   }
 
   /**
@@ -239,12 +292,16 @@ export class AdManager {
       transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     `;
 
+    // Create iframe for VAST video ad
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = 'width: 100%; height: 100%; border: none; border-radius: 12px;';
+    iframe.src = this.VIDEO_SLIDER_VAST_URL;
+
     overlay.innerHTML = `
-      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.5); border: none; color: white; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">×</button>
-      <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #243A73 0%, #3A86FF 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 600;">
-        Video Slider Ad (320×180)
-      </div>
+      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 10;">×</button>
     `;
+    
+    overlay.appendChild(iframe);
 
     document.body.appendChild(overlay);
 

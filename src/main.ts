@@ -8,6 +8,7 @@ import { Toast } from './ui/components';
 import { Router } from './ui/router';
 import { GameLauncher } from './scenes/GameLauncher';
 import { Diagnostics } from './core/diagnostics';
+import { AdManager } from './core/AdManager';
 
 async function bootstrap() {
   const root = document.getElementById('app');
@@ -43,7 +44,10 @@ async function bootstrap() {
   };
   window.addEventListener('pointerdown', enableAudioOnce);
   window.addEventListener('keydown', enableAudioOnce);
+Initialize Ad Manager
+  AdManager.init();
 
+  // 7. 
   // 6. Register Service Worker for PWA with automatic update activation
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => {
@@ -81,7 +85,7 @@ async function bootstrap() {
           Diagnostics.log('sw_controller_changed');
           window.location.reload();
         }
-      });
+     8});
     });
   }
 
