@@ -279,4 +279,45 @@ export class SlideScene extends Phaser.Scene {
     }
     this.input.keyboard?.off('keydown', this.handleKeyDown, this);
   }
+
+  public showHint(): { tile: number; direction: string } | null {
+    if (this.engine.won) return null;
+    // Find a valid move by checking each tile
+    const size = this.engine.size;
+    const emptyIndex = this.engine.tiles.indexOf(0);
+    const emptyRow = Math.floor(emptyIndex / size);
+    const emptyCol = emptyIndex % size;
+    
+    // Check all adjacent tiles
+    const directions = [
+      { row: -1, col: 0, name: 'down' },
+      { row: 1, col: 0, name: 'up' },
+      { row: 0, col: -1, name: 'right' },
+      { row: 0, col: 1, name: 'left' }
+    ];
+    
+    for (const dir of directions) {
+      const checkRow = emptyRow + dir.row;
+      const checkCol = emptyCol + dir.col;
+      if (checkRow >= 0 && checkRow < size && checkCol >= 0 && checkCol < size) {
+        const checkIndex = checkRow * size + checkCol;
+        const tileValue = this.engine.tiles[checkIndex];
+        if (tileValue !== 0) {
+          SoundManager.play('hint');
+          const container = this.tileContainers[tileValue];
+          if (container) {
+            this.tweens.add({
+              targets: container,
+              scale: 1.1,
+              duration: 200,
+              yoyo: true,
+              repeat: 2
+            });
+          }
+          return { tile: tileValue, direction: dir.name };
+        }
+      }
+    }
+    return null;
+  }
 }

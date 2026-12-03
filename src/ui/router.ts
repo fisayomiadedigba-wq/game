@@ -38,6 +38,12 @@ class RouterService {
   }
 
   public navigate(route: AppRoute, params: RouteParams = {}): void {
+    // Check internet connection before allowing gameplay
+    if (route === 'play' && !navigator.onLine) {
+      alert('You need an internet connection to play this game. Please check your connection and try again.');
+      return;
+    }
+
     if (this.currentRoute === 'play' && route !== 'play') {
       GameLauncher.destroy();
     }

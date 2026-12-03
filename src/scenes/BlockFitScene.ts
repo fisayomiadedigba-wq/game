@@ -555,4 +555,41 @@ export class BlockFitScene extends Phaser.Scene {
       });
     }
   }
+
+  public showHint(): { pieceIndex: number; row: number; col: number } | null {
+    if (this.engine.gameOver) return null;
+    
+    // Find a valid placement for any unused piece
+    for (let i = 0; i < this.engine.currentPieces.length; i++) {
+      const piece = this.engine.currentPieces[i];
+      if (!piece || piece.used) continue;
+      
+      // Try to find a valid position for this piece
+      for (let row = 0; row < 10; row++) {
+        for (let col = 0; col < 10; col++) {
+          if (this.engine.canPlacePiece(piece, row, col)) {
+            SoundManager.play('hint');
+            
+            // Highlight the piece in the tray
+            const container = this.shelfContainers[i];
+            if (container) {
+              this.tweens.add({
+                targets: container,
+                scale: container.trayScale * 1.2,
+                duration: 200,
+                yoyo: true,
+                repeat: 2
+              });
+            }
+            
+            // Show preview on board
+            this.renderPreview(i, row, col);
+            
+            return { pieceIndex: i, row, col };
+          }
+        }
+      }
+    }
+    return null;
+  }
 }
