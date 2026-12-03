@@ -505,7 +505,7 @@ body.in-gameplay .ad-banner-bottom {
 /* Adjust app content padding for mobile when ad is present */
 @media (max-width: 639px) {
   .app-content {
-    padding-bottom: 80px; /* Only nav + safe area */
+    padding-bottom: 220px; /* Banner (120px) + nav (60px) + safe area */
   }
 }
 
