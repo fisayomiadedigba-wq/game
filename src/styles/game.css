@@ -22,42 +22,43 @@
 }
 
 .game-title-text {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-main);
 }
 
 .game-mode-badge {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   background: var(--accent-color);
   color: #0D1B2A;
-  padding: 2px 8px;
+  padding: 2px 6px;
   border-radius: var(--radius-full);
 }
 
 /* Scoreboard HUD */
 .game-hud {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .hud-item {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  padding: 6px 12px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 68px;
+  min-width: 56px;
   box-shadow: var(--shadow-sm);
 }
 
 .hud-label {
-  font-size: 10px;
+  font-size: 9px;
   text-transform: uppercase;
   font-weight: 700;
   color: var(--text-muted);
@@ -65,7 +66,7 @@
 }
 
 .hud-value {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--text-main);
 }
@@ -104,9 +105,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  padding-bottom: 98px; /* Space for bottom banner */
+  gap: 8px;
+  padding: 8px 0;
+  padding-bottom: calc(var(--safe-bottom) + 8px);
+  flex-shrink: 0;
 }
 
 .action-btn {
@@ -114,16 +116,16 @@
   border: 1px solid var(--card-border);
   color: var(--text-main);
   border-radius: var(--radius-md);
-  padding: 8px 16px;
+  padding: 6px 12px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 4px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: all 0.2s ease;
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .action-btn:hover:not(:disabled) {
@@ -206,5 +208,7 @@
   padding: 6px 14px;
   border-radius: var(--radius-md);
   margin-bottom: 8px;
+  text-align: center;
+}
   text-align: center;
 }

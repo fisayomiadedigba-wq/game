@@ -470,11 +470,7 @@ body.reduced-motion * {
 
 /* Fixed Bottom Banner Ad */
 .ad-banner-bottom {
-  position: fixed;
-  bottom: 60px; /* Above bottom nav */
-  left: 0;
-  right: 0;
-  z-index: 44; /* Below bottom nav (z-index 45) */
+  position: relative;
   background: var(--card-bg);
   border-top: 1px solid var(--card-border);
   padding: 8px;
@@ -482,6 +478,11 @@ body.reduced-motion * {
   justify-content: center;
   align-items: center;
   box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Hide ad banner on gameplay pages */
+body.in-gameplay .ad-banner-bottom {
+  display: none;
 }
 
 .ad-placeholder {
@@ -504,7 +505,7 @@ body.reduced-motion * {
 /* Adjust app content padding for mobile when ad is present */
 @media (max-width: 639px) {
   .app-content {
-    padding-bottom: 170px; /* Banner + nav + safe area */
+    padding-bottom: 80px; /* Only nav + safe area */
   }
 }
 
