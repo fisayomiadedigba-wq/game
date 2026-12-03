@@ -33,30 +33,6 @@ export function renderAboutPage(): string {
           ${I18n.t('aboutDesc')}
         </p>
 
-        <div style="border-top: 1px solid var(--card-border); padding-top: 14px; margin-bottom: 14px;">
-          <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">
-            ${I18n.t('developerLabel')}
-          </div>
-          <div style="font-size: 15px; font-weight: 700;">
-            ${I18n.t('developerName')}
-          </div>
-        </div>
-
-        <div style="border-top: 1px solid var(--card-border); padding-top: 14px; margin-bottom: 18px;">
-          <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">
-            ${I18n.t('openSourceLabel')}
-          </div>
-          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
-            ${I18n.t('licenseNotice')}
-          </p>
-          <ul style="font-size: 12px; color: var(--text-muted); padding-left: 20px; line-height: 1.6;">
-            <li>Phaser 3 (MIT License)</li>
-            <li>Canvas Confetti (ISC License)</li>
-            <li>TypeScript (Apache 2.0)</li>
-            <li>Vite (MIT License)</li>
-          </ul>
-        </div>
-
         <a href="https://github.com/dimasmong/MoPuzzle" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
           ${Icons.github}
           <span>${I18n.t('viewOnGithub')}</span>
