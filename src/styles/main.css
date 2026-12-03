@@ -182,8 +182,10 @@ body {
 
 /* Bottom Navigation Bar for Mobile */
 .bottom-nav {
-  position: sticky;
+  position: fixed;
   bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 45;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -499,24 +501,14 @@ body.reduced-motion * {
   letter-spacing: 1px;
 }
 
-/* Bottom Navigation Bar for Mobile */
-.bottom-nav {
-  position: sticky;
-  bottom: 0;
-  z-index: 45;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: var(--glass-bg);
-  border-top: 1px solid var(--card-border);
-  padding: 8px 12px calc(var(--safe-bottom) + 8px) 12px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-}
-
 /* Adjust app content padding for mobile when ad is present */
 @media (max-width: 639px) {
   .app-content {
     padding-bottom: 170px; /* Banner + nav + safe area */
   }
+}
+
+/* Adjust app content padding for gameplay pages (no ad banner) */
+body.in-gameplay .app-content {
+  padding-bottom: 80px; /* Only nav + safe area */
 }

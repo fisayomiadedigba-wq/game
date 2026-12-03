@@ -1,4 +1,4 @@
-import { renderHeader, bindHeaderEvents, renderBottomNav, bindBottomNavEvents, renderFooter } from './components';
+import { renderHeader, bindHeaderEvents, renderBottomNav, bindBottomNavEvents, renderAdBanner, renderFooter } from './components';
 import { renderHomePage, bindHomePageEvents } from './pages/HomePage';
 import { renderDetailsPage, bindDetailsPageEvents } from './pages/DetailsPage';
 import { renderGameplayPage, bindGameplayPageEvents } from './pages/GameplayPage';
@@ -99,6 +99,7 @@ class RouterService {
       <main class="app-content ${this.currentRoute === 'play' ? 'in-gameplay' : ''}" id="main-content">
         ${pageHtml}
       </main>
+      ${renderAdBanner()}
       ${renderFooter()}
       ${showBottomNav ? renderBottomNav(this.currentRoute) : ''}
     `;

@@ -199,6 +199,15 @@ export function bindBottomNavEvents(container: HTMLElement): void {
   });
 }
 
+export function renderAdBanner(): string {
+  return `
+    <div class="ad-banner-bottom">
+      <!-- Monetag Ad Code will be inserted here -->
+      <div class="ad-placeholder">Advertisement</div>
+    </div>
+  `;
+}
+
 export function renderFooter(): string {
   return `
     <footer class="app-footer">
