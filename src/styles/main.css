@@ -488,7 +488,7 @@ body.in-gameplay .ad-banner-bottom {
 .ad-placeholder {
   width: 100%;
   max-width: 728px;
-  height: 90px;
+  height: 120px;
   background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%);
   border: 2px dashed var(--card-border);
   border-radius: var(--radius-sm);
@@ -496,8 +496,8 @@ body.in-gameplay .ad-banner-bottom {
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
 }

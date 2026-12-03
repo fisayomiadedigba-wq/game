@@ -223,35 +223,35 @@ export const translations = {
     resetConfirmedToast: 'All game progress has been successfully reset.',
 
     // About & FAQ Page
-    aboutTitle: 'About MoPuzzle',
-    aboutTagline: 'MoPuzzle v1.1.0 — Think. Solve. Enjoy.',
-    aboutDesc: 'MoPuzzle is an open-source, client-side casual puzzle suite engineered for instant play on desktop, tablet, and mobile devices. Zero telemetry, zero paid APIs, zero logins, fully offline-capable.',
+    aboutTitle: 'About 6 in 1!',
+    aboutTagline: '6 in 1! v1.1.0 — Think. Solve. Enjoy.',
+    aboutDesc: '6 in 1! is the ultimate puzzle game collection featuring 6 exciting games: Merge Numbers (2048), Color Sort, Slide Puzzle, Block Fit, Mahjong Solitaire, and Word Search. Each game offers unique challenges with guaranteed solvable puzzles. Play instantly on any device with no downloads, no logins, and full offline support.',
     developerLabel: 'Developer & Architecture',
     developerName: 'Dimas Mong',
     openSourceLabel: 'Open Source & Attribution',
-    licenseNotice: 'MoPuzzle is open source software licensed under the MIT License.',
-    footerText: '© 2026 MoPuzzle. Licensed under the MIT License. Crafted with ❤️ by Dimas Mong.',
+    licenseNotice: '6 in 1! is open source software licensed under the MIT License.',
+    footerText: '© 2026 6 in 1!. Licensed under the MIT License. Crafted with ❤️ by Dimas Mong.',
     viewOnGithub: 'View on GitHub',
     
     faqTitle: 'Frequently Asked Questions',
-    faq1Q: 'Is MoPuzzle completely free to play?',
-    faq1A: 'Yes! MoPuzzle is 100% free, open-source, and contains no ads, no trackers, and no paywalls.',
+    faq1Q: 'Is 6 in 1! completely free to play?',
+    faq1A: 'Yes! 6 in 1! is 100% free, open-source, and contains no trackers and no paywalls.',
     faq2Q: 'Where is my game progress saved?',
     faq2A: 'All your high scores, statistics, and in-progress games are stored locally on your device using IndexedDB and LocalStorage. Your data never leaves your browser.',
-    faq3Q: 'Can I play MoPuzzle offline?',
-    faq3A: 'Absolutely. MoPuzzle is a Progressive Web App (PWA). Once loaded, all code and sound effects are cached locally, allowing full offline play anytime.',
+    faq3Q: 'Can I play 6 in 1! offline?',
+    faq3A: 'Absolutely. 6 in 1! is a Progressive Web App (PWA). Once loaded, all code and sound effects are cached locally, allowing full offline play anytime.',
     faq4Q: 'Are the puzzles always solvable?',
     faq4A: 'Yes! Every puzzle across Color Sort, Mahjong Solitaire, Word Search, and Slide Puzzle is guaranteed solvable through reverse-simulation solvers and mathematical verification.',
-    faq5Q: 'How do I install MoPuzzle on my home screen?',
+    faq5Q: 'How do I install 6 in 1! on my home screen?',
     faq5A: 'On Chrome/Edge/Android, click "Install" in the address bar or menu. On iOS Safari, tap "Share" and select "Add to Home Screen".',
 
     // Offline / PWA Notification
-    offlineReady: 'MoPuzzle is ready for offline play!',
-    updateAvailable: 'A new version of MoPuzzle is available. Refresh to update.'
+    offlineReady: '6 in 1! is ready for offline play!',
+    updateAvailable: 'A new version of 6 in 1! is available. Refresh to update.'
   },
   id: {
     // App Branding & Navigation
-    appName: 'MoPuzzle',
+    appName: '6 in 1!',
     tagline: 'Pikir. Selesaikan. Nikmati.',
     home: 'Beranda',
     games: 'Permainan',
@@ -471,31 +471,31 @@ export const translations = {
     resetConfirmedToast: 'Semua data permainan berhasil diatur ulang.',
 
     // About & FAQ Page
-    aboutTitle: 'Tentang MoPuzzle',
-    aboutTagline: 'MoPuzzle v1.1.0 — Pikir. Selesaikan. Nikmati.',
-    aboutDesc: 'MoPuzzle adalah rangkaian permainan teka-teki kasual sisi klien bersumber terbuka yang dirancang untuk dapat dimainkan secara instan di komputer desktop, tablet, dan ponsel. Tanpa telemetri, tanpa API berbayar, tanpa login, dan mendukung penggunaan luring penuh.',
+    aboutTitle: 'Tentang 6 in 1!',
+    aboutTagline: '6 in 1! v1.1.0 — Pikir. Selesaikan. Nikmati.',
+    aboutDesc: '6 in 1! adalah koleksi permainan teka-teki ultimate dengan 6 permainan seru: Gabung Angka (2048), Urutkan Warna, Teka-Teki Geser, Pasang Balok, Mahjong Solitaire, dan Cari Kata. Setiap permainan menawarkan tantangan unik dengan teka-teki yang dijamin dapat diselesaikan. Mainkan secara instan di perangkat apa pun tanpa unduhan, tanpa login, dan dukungan luring penuh.',
     developerLabel: 'Pengembang & Arsitektur',
     developerName: 'Dimas Mong',
     openSourceLabel: 'Sumber Terbuka & Atribusi',
-    licenseNotice: 'MoPuzzle adalah perangkat lunak sumber terbuka yang dilisensikan di bawah Lisensi MIT.',
-    footerText: '© 2026 MoPuzzle. Dilisensikan di bawah Lisensi MIT. Dibuat dengan ❤️ oleh Dimas Mong.',
+    licenseNotice: '6 in 1! adalah perangkat lunak sumber terbuka yang dilisensikan di bawah Lisensi MIT.',
+    footerText: '© 2026 6 in 1!. Dilisensikan di bawah Lisensi MIT. Dibuat dengan ❤️ oleh Dimas Mong.',
     viewOnGithub: 'Lihat di GitHub',
     
     faqTitle: 'Tanya Jawab (FAQ)',
-    faq1Q: 'Apakah MoPuzzle benar-benar gratis untuk dimainkan?',
-    faq1A: 'Ya! MoPuzzle 100% gratis, bersumber terbuka, tanpa iklan, tanpa pelacak, dan tanpa langganan.',
+    faq1Q: 'Apakah 6 in 1! benar-benar gratis untuk dimainkan?',
+    faq1A: 'Ya! 6 in 1! 100% gratis, bersumber terbuka, tanpa pelacak, dan tanpa langganan.',
     faq2Q: 'Di mana data permainan saya disimpan?',
     faq2A: 'Semua skor tertinggi, statistik, dan permainan yang sedang berlangsung disimpan secara lokal di perangkat Anda menggunakan IndexedDB dan LocalStorage. Data Anda tidak pernah meninggalkan peramban Anda.',
-    faq3Q: 'Bisakah saya memainkan MoPuzzle saat tidak ada internet (offline)?',
-    faq3A: 'Tentu saja. MoPuzzle adalah Progressive Web App (PWA). Setelah dimuat pertama kali, seluruh kode dan efek suara disimpan dalam cache lokal sehingga Anda dapat bermain secara offline kapan saja.',
+    faq3Q: 'Bisakah saya memainkan 6 in 1! saat tidak ada internet (offline)?',
+    faq3A: 'Tentu saja. 6 in 1! adalah Progressive Web App (PWA). Setelah dimuat pertama kali, seluruh kode dan efek suara disimpan dalam cache lokal sehingga Anda dapat bermain secara offline kapan saja.',
     faq4Q: 'Apakah semua teka-teki selalu bisa diselesaikan?',
     faq4A: 'Ya! Setiap teka-teki di Urutkan Warna, Mahjong Solitaire, Cari Kata, dan Teka-Teki Geser dijamin dapat diselesaikan menggunakan generator simulasi terbalik dan verifikasi matematis.',
-    faq5Q: 'Bagaimana cara memasang MoPuzzle ke layar utama ponsel?',
+    faq5Q: 'Bagaimana cara memasang 6 in 1! ke layar utama ponsel?',
     faq5A: 'Pada Chrome/Edge/Android, klik "Pasang Aplikasi" di menu atau bilah alamat. Pada iOS Safari, ketuk tombol "Bagikan" lalu pilih "Tambahkan ke Layar Utama".',
 
     // Offline / PWA Notification
-    offlineReady: 'MoPuzzle siap dimainkan secara offline!',
-    updateAvailable: 'Versi baru MoPuzzle tersedia. Muat ulang halaman untuk memperbarui.'
+    offlineReady: '6 in 1! siap dimainkan secara offline!',
+    updateAvailable: 'Versi baru 6 in 1! tersedia. Muat ulang halaman untuk memperbarui.'
   }
 };
 

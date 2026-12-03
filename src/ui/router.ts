@@ -1,4 +1,4 @@
-import { renderHeader, bindHeaderEvents, renderBottomNav, bindBottomNavEvents, renderAdBanner, renderFooter } from './components';
+import { renderHeader, bindHeaderEvents, renderBottomNav, bindBottomNavEvents, renderAdBanner } from './components';
 import { renderHomePage, bindHomePageEvents } from './pages/HomePage';
 import { renderDetailsPage, bindDetailsPageEvents } from './pages/DetailsPage';
 import { renderGameplayPage, bindGameplayPageEvents } from './pages/GameplayPage';
@@ -100,7 +100,6 @@ class RouterService {
         ${pageHtml}
       </main>
       ${renderAdBanner()}
-      ${renderFooter()}
       ${showBottomNav ? renderBottomNav(this.currentRoute) : ''}
     `;
 
