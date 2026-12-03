@@ -18,11 +18,11 @@ export function renderAboutPage(): string {
 
       <div class="card">
         <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-          <div class="brand-logo" style="width: 52px; height: 52px;" aria-label="MoPuzzle Logo" title="MoPuzzle">
+          <div class="brand-logo" style="width: 52px; height: 52px;" aria-label="6 in 1! Logo" title="6 in 1!">
             ${Icons.logo}
           </div>
           <div>
-            <h3 style="font-size: 18px; font-weight: 800;">MoPuzzle</h3>
+            <h3 style="font-size: 18px; font-weight: 800;">6 in 1!</h3>
             <span style="font-size: 12px; font-weight: 700; background: var(--accent-color); color: #0D1B2A; padding: 2px 8px; border-radius: var(--radius-full);">
               v1.1.0 (Release)
             </span>
@@ -32,11 +32,6 @@ export function renderAboutPage(): string {
         <p style="font-size: 14px; line-height: 1.6; color: var(--text-main); margin-bottom: 18px;">
           ${I18n.t('aboutDesc')}
         </p>
-
-        <a href="https://github.com/dimasmong/MoPuzzle" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-          ${Icons.github}
-          <span>${I18n.t('viewOnGithub')}</span>
-        </a>
       </div>
     </div>
   `;
