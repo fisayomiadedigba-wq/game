@@ -272,6 +272,9 @@ export function bindGameplayPageEvents(container: HTMLElement, mode: GameMode, d
     });
   });
 
+  // Schedule video slider after 2 minutes of gameplay
+  AdManager.scheduleVideoSlider(120000);
+
   // Launch Phaser Scene
   GameLauncher.launch(mode, canvasMount, {
     difficulty,
@@ -532,10 +535,55 @@ function showVictoryModal(mode: GameMode, state: any): void {
       <p class="result-desc">${desc}</p>
       ${detailsHtml}
     </div>
+
+    <!-- Ad Banner 300x100 -->
+    <div class="ad-banner-inline" style="margin: 16px 0; display: flex; justify-content: center;">
+      <div class="ad-placeholder-300x100" style="width: 300px; height: 100px; background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%); border: 2px dashed var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; font-weight: 600;">
+        Ad 300×100
+      </div>
+    </div>
   `;
 
   Diagnostics.log('show_victory_modal', { mode, level: state.level, moves: state.moves });
   const modalEl = Modal.open(title, content, actions);
+
+  // Show in-page push notification after victory
+  setTimeout(() => {
+    if (!sessionStorage.getItem('victoryPushShown')) {
+      const pushEl = document.createElement('div');
+      pushEl.id = 'victory-push-notification';
+      pushEl.className = 'in-page-push';
+      pushEl.style.cssText = 'position: fixed; bottom: 80px; right: 16px; max-width: 320px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 1000; cursor: pointer;';
+      pushEl.innerHTML = `
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #10B981, #34D399); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="font-size: 20px;">🎉</span>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Great Job!</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Ready for more challenges?</div>
+          </div>
+          <button class="push-close-btn" style="background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">×</button>
+        </div>
+      `;
+      document.body.appendChild(pushEl);
+      sessionStorage.setItem('victoryPushShown', 'true');
+      
+      const closeBtn = pushEl.querySelector('.push-close-btn');
+      closeBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pushEl.remove();
+      });
+      
+      pushEl.addEventListener('click', () => {
+        pushEl.remove();
+      });
+      
+      setTimeout(() => {
+        if (document.body.contains(pushEl)) pushEl.remove();
+      }, 8000);
+    }
+  }, 1000);
 
   modalEl.querySelector('#modal-victory-home')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -629,6 +677,13 @@ function showGameOverModal(mode: GameMode, state: any): void {
       <h3 class="result-title">${I18n.t('gameOver')}</h3>
       <p class="result-desc">${I18n.t('gameOverDesc')}</p>
       ${state.score !== undefined ? `<div style="font-size: 18px; font-weight: 800; color: var(--primary-color);">${I18n.t('score')}: ${state.score}</div>` : ''}
+    </div>
+
+    <!-- Ad Banner 300x100 -->
+    <div class="ad-banner-inline" style="margin: 16px 0; display: flex; justify-content: center;">
+      <div class="ad-placeholder-300x100" style="width: 300px; height: 100px; background: linear-gradient(135deg, rgba(36, 58, 115, 0.05) 0%, rgba(161, 227, 249, 0.05) 100%); border: 2px dashed var(--card-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; font-weight: 600;">
+        Ad 300×100
+      </div>
     </div>
   `;
 

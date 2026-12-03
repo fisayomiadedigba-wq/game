@@ -7,6 +7,7 @@ import { BlockFitScene } from './BlockFitScene';
 import { MahjongScene } from './MahjongScene';
 import { WordSearchScene } from './WordSearchScene';
 import { Diagnostics } from '../core/diagnostics';
+import { AdManager } from '../core/AdManager';
 
 export class GameLauncher {
   public static onStateChangeCallback: ((state: any) => void) | null = null;
@@ -168,6 +169,8 @@ export class GameLauncher {
   }
 
   public static destroy(): void {
+    AdManager.cancelVideoSlider();
+    
     if (this.resizeListener) {
       window.removeEventListener('resize', this.resizeListener);
       this.resizeListener = null;

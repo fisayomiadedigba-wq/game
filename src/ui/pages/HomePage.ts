@@ -165,6 +165,24 @@ export function renderHomePage(): string {
         </div>
       </div>
 
+      <!-- In-Page Push Notification -->
+      <div id="in-page-push" class="in-page-push" style="position: fixed; bottom: 80px; right: 16px; max-width: 320px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); display: none; z-index: 1000; cursor: pointer;">
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+          <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #243A73, #3A86FF); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">🎮 More Games!</div>
+            <div style="font-size: 12px; color: var(--text-muted);">Discover new puzzle games and challenges!</div>
+          </div>
+          <button id="push-close-btn" style="background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;">×</button>
+        </div>
+      </div>
+
       <!-- Quick links banner -->
       <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px;">
         <button class="btn btn-secondary" id="faq-quick-btn" style="justify-content: flex-start; padding: 12px;">
@@ -211,5 +229,32 @@ export function bindHomePageEvents(container: HTMLElement): void {
   container.querySelector('#about-quick-btn')?.addEventListener('click', () => {
     SoundManager.play('click');
     Router.navigate('about');
+  });
+
+  // In-page push notification logic
+  const pushEl = container.querySelector('#in-page-push') as HTMLElement;
+  const closePushBtn = container.querySelector('#push-close-btn');
+  
+  // Show push after 5 seconds on page
+  setTimeout(() => {
+    if (pushEl && !sessionStorage.getItem('pushShown')) {
+      pushEl.style.display = 'block';
+      sessionStorage.setItem('pushShown', 'true');
+      
+      // Auto-hide after 8 seconds
+      setTimeout(() => {
+        if (pushEl) pushEl.style.display = 'none';
+      }, 8000);
+    }
+  }, 5000);
+
+  closePushBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (pushEl) pushEl.style.display = 'none';
+  });
+
+  pushEl?.addEventListener('click', () => {
+    // Handle push click - could navigate to promo or external link
+    if (pushEl) pushEl.style.display = 'none';
   });
 }

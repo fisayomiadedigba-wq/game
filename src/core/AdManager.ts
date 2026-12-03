@@ -15,6 +15,8 @@ export class AdManager {
   private static isAdShowing = false;
   private static adScriptLoaded = false;
   private static monetagZoneId: string | null = null;
+  private static videoSliderShown = false;
+  private static videoSliderTimer: number | null = null;
 
   /**
    * Initialize the ad manager with your Monetag zone ID
@@ -189,5 +191,87 @@ export class AdManager {
    */
   public static isReady(): boolean {
     return this.adScriptLoaded;
+  }
+
+  /**
+   * Show video slider ad during gameplay
+   * Call this when gameplay starts
+   */
+  public static scheduleVideoSlider(delayMs: number = 120000): void {
+    if (this.videoSliderTimer) {
+      clearTimeout(this.videoSliderTimer);
+    }
+    
+    this.videoSliderTimer = window.setTimeout(() => {
+      if (!this.videoSliderShown && !this.isAdShowing) {
+        this.showVideoSlider();
+      }
+    }, delayMs);
+  }
+
+  /**
+   * Cancel scheduled video slider
+   * Call this when gameplay ends
+   */
+  public static cancelVideoSlider(): void {
+    if (this.videoSliderTimer) {
+      clearTimeout(this.videoSliderTimer);
+      this.videoSliderTimer = null;
+    }
+  }
+
+  private static showVideoSlider(): void {
+    this.videoSliderShown = true;
+    this.isAdShowing = true;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'video-slider-overlay';
+    overlay.style.cssText = `
+      position: fixed;
+      bottom: -300px;
+      right: 16px;
+      width: 320px;
+      height: 180px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      z-index: 2000;
+      transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    `;
+
+    overlay.innerHTML = `
+      <button id="video-slider-close" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.5); border: none; color: white; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">×</button>
+      <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #243A73 0%, #3A86FF 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 600;">
+        Video Slider Ad (320×180)
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    // Slide up animation
+    requestAnimationFrame(() => {
+      overlay.style.bottom = '80px';
+    });
+
+    // Close handler
+    const closeBtn = document.getElementById('video-slider-close');
+    closeBtn?.addEventListener('click', () => {
+      overlay.style.bottom = '-300px';
+      setTimeout(() => {
+        overlay.remove();
+        this.isAdShowing = false;
+      }, 500);
+    });
+
+    // Auto-hide after 10 seconds
+    setTimeout(() => {
+      if (document.body.contains(overlay)) {
+        overlay.style.bottom = '-300px';
+        setTimeout(() => {
+          overlay.remove();
+          this.isAdShowing = false;
+        }, 500);
+      }
+    }, 10000);
   }
 }
