@@ -98,7 +98,7 @@ export function renderHeader(): string {
   return `
     <header class="app-header">
       <div class="brand" id="brand-nav">
-        <div class="brand-logo" aria-label="MoPuzzle Logo" title="MoPuzzle">
+        <div class="brand-logo" aria-label="6 in 1! Logo" title="6 in 1!">
           ${Icons.logo}
         </div>
         <div class="brand-text">

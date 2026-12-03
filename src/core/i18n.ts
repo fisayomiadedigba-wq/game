@@ -3,7 +3,7 @@ import { Language } from './types';
 export const translations = {
   en: {
     // App Branding & Navigation
-    appName: 'MoPuzzle',
+    appName: '6 in 1!',
     tagline: 'Think. Solve. Enjoy.',
     home: 'Home',
     games: 'Games',
